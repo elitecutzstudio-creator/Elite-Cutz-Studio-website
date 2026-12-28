@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ELITE CUTZ STUDIO</title>
+<style>
+  :root { --bg:#0a0606; --card:#160b0b; --red:#8b0000; --gold:#d4af37; --text:#f4eeee; --muted:#b09a9a; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { font-family:'Segoe UI',Arial,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+  .banner { position:fixed; top:0; left:0; width:100%; height:42px; z-index:30; overflow:hidden; display:flex; align-items:center; background:linear-gradient(90deg,#3a0000,#8b0000,#3a0000); color:#fff; font-weight:800; letter-spacing:3px; text-shadow:0 2px 6px rgba(0,0,0,.7); box-shadow:0 4px 18px rgba(0,0,0,.7); }
+  .ticker { display:flex; white-space:nowrap; animation:scroll 25s linear infinite; }
+  .ticker span { padding-right:80px; }
+  @keyframes scroll { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+  nav { position:fixed; top:42px; width:100%; background:rgba(10,6,6,.92); padding:12px 24px; display:flex; justify-content:space-between; align-items:center; z-index:20; box-shadow:0 6px 20px rgba(0,0,0,.8); }
+  nav .logo { font-weight:800; letter-spacing:2px; text-shadow:0 0 12px var(--red); }
+  .navright { display:flex; align-items:center; gap:16px; }
+  nav a.link { color:var(--text); text-decoration:none; font-size:14px; }
+  nav a.link:hover { color:#ff4d4d; }
+  .donate-btn { background:var(--red); color:#fff; border:0; padding:8px 16px; border-radius:20px; font-weight:700; cursor:pointer; box-shadow:0 4px 14px rgba(0,0,0,.8),0 0 12px rgba(139,0,0,.6); }
+  .ig, .linktree { display:flex; width:26px; height:26px; color:#fff; }
+  .ig:hover, .linktree:hover { color:#ff5a5a; }
+  @media (max-width:800px){ nav a.link { display:none; } }
+  section { padding:90px 8%; position:relative; }
+  h1 { font-family:'Brush Script MT','Segoe Script','Lucida Handwriting',cursive; font-size:clamp(2.5rem,8vw,5rem); font-weight:400; letter-spacing:2px; text-shadow:0 6px 25px rgba(0,0,0,.9),0 0 30px rgba(139,0,0,.8); }
+  h2 { color:#ff5a5a; margin-bottom:24px; letter-spacing:2px; text-shadow:0 3px 10px rgba(0,0,0,.8); }
+  .hero { min-height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; background:linear-gradient(180deg,#1a0505 0%,#0a0606 100%); overflow:hidden; padding:130px 5% 24vh; }
+  .hero > *:not(.waves) { position:relative; z-index:2; }
+  .hero p.sub { color:var(--muted); margin-top:12px; letter-spacing:3px; text-shadow:0 2px 8px #000; }
+  .btn { display:inline-block; margin-top:24px; padding:12px 32px; background:var(--red); color:#fff; font-weight:700; border:0; cursor:pointer; text-decoration:none; border-radius:4px; font-size:16px; box-shadow:0 8px 22px rgba(0,0,0,.8),0 0 18px rgba(139,0,0,.6); transition:.3s; }
+  .btn:hover { transform:translateY(-3px); background:#a30000; }
+  .btn.alt { background:transparent; border:2px solid var(--red); }
+  .pitchx-col { margin-top:26px; max-width:560px; padding:18px 22px; background:rgba(22,11,11,.85); border:1px solid #3a1515; border-radius:10px; box-shadow:0 12px 30px rgba(0,0,0,.8); }
+  .pitchx-col .btn { margin:8px 6px 0; padding:9px 20px; font-size:14px; }
+  .waves { position:fixed; left:0; bottom:0; width:100%; height:100vh; z-index:0; pointer-events:none; filter:drop-shadow(0 -6px 14px rgba(0,0,0,.7)); }
+  .wave-layer use { animation:move 30s cubic-bezier(.55,.5,.45,.5) infinite; }
+  .wave-layer use:nth-child(1){ animation-delay:-2s; animation-duration:22s; }
+  .wave-layer use:nth-child(2){ animation-delay:-4s; animation-duration:30s; }
+  .wave-layer use:nth-child(3){ animation-delay:-6s; animation-duration:40s; }
+  .wave-layer use:nth-child(4){ animation-delay:-8s; animation-duration:55s; }
+  @keyframes move { 0%{transform:translate3d(-90px,0,0)} 100%{transform:translate3d(85px,0,0)} }
+  .aim { text-align:center; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:24px; }
+  .card { background:var(--card); padding:28px; border-radius:10px; border:1px solid #2a1212; box-shadow:0 12px 30px rgba(0,0,0,.8); transition:.4s; }
+  .card:hover { transform:translateY(-6px); box-shadow:0 18px 40px rgba(139,0,0,.45); }
+  .card h3 { margin-bottom:8px; }
+  .role { color:#ff5a5a; font-size:14px; margin-bottom:4px; }
+  .pricing { text-align:center; }
+  .pricing-wrap { max-width:760px; margin:0 auto; background:var(--card); border:1px solid #2a1212; border-radius:12px; padding:32px; box-shadow:0 12px 30px rgba(0,0,0,.9); }
+  .pricing-intro { color:var(--muted); font-size:14px; letter-spacing:1px; margin-bottom:22px; }
+  .price-table { width:100%; border-collapse:collapse; }
+  .price-table th { color:#ff5a5a; letter-spacing:2px; padding:12px 8px 18px; border-bottom:1px solid #3a1515; }
+  .price-table td { padding:14px 8px; border-bottom:1px solid rgba(58,21,21,.7); }
+  .price-table td:first-child { text-align:left; }
+  .price-table td:last-child { text-align:right; font-weight:800; white-space:nowrap; }
+  .price-table .addon td { color:var(--muted); }
+  .pricing-note { margin-top:18px; font-size:13px; color:var(--muted); }
+  .contact a { color:#ff5a5a; }
+  .contact ul { list-style:none; }
+  .contact li { margin-bottom:10px; }
+  form { display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
+  input[type=email] { flex:1; min-width:220px; padding:12px; border-radius:4px; border:1px solid #3a1515; background:#100707; color:#fff; }
+  button.sub { padding:12px 24px; background:var(--red); color:#fff; border:0; font-weight:700; border-radius:4px; cursor:pointer; }
+  footer { text-align:center; padding:30px; color:var(--muted); font-size:13px; box-shadow:0 -6px 20px rgba(0,0,0,.6); }
+  .modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,.88); z-index:50; align-items:center; justify-content:center; padding:20px; }
+  .modal.open { display:flex; }
+  .modal-box { background:var(--card); border:1px solid #3a1515; border-radius:12px; max-width:720px; width:100%; max-height:90vh; overflow-y:auto; padding:32px; position:relative; box-shadow:0 20px 60px rgba(139,0,0,.5); }
+  .modal-box .close { position:absolute; top:12px; right:16px; background:none; border:0; color:#fff; font-size:22px; cursor:pointer; }
+  .crumb { color:var(--muted); font-size:13px; margin-bottom:6px; }
+  .modal-box h3 { color:#ff5a5a; margin:18px 0 6px; }
+  .qrs { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; margin-top:16px; }
+  .qrs figure { text-align:center; }
+  .qrs img { width:100%; max-width:260px; border-radius:8px; background:#fff; box-shadow:0 8px 20px rgba(0,0,0,.8); }
+  .qrs figcaption { margin-top:6px; font-weight:700; }
+  #lightbox img { max-width:95%; max-height:95%; }
+</style>
+</head>
+<body>
+<div class="banner"><div class="ticker"><span>🎆 HAPPY NEW YEAR 2027 🎆</span><span>🎆 HAPPY NEW YEAR 2027 🎆</span><span>🎆 HAPPY NEW YEAR 2027 🎆</span><span>🎆 HAPPY NEW YEAR 2027 🎆</span><span>🎆 HAPPY NEW YEAR 2027 🎆</span></div></div>
+<nav>
+  <div class="logo">ELITE CUTZ</div>
+  <div class="navright"><a class="link" href="#story">Story</a><a class="link" href="#team">Team</a><a class="link" href="#results">Results</a><a class="link" href="#pricing">Pricing</a><a class="link" href="#contact">Contact</a><button class="donate-btn" onclick="openModal('donateModal')">♥ Donate</button><a class="ig" href="https://www.instagram.com/elite_cutz_studio/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a><a class="linktree" href="https://linktr.ee/elite.cutz.studio" target="_blank" rel="noopener" aria-label="Linktree"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5 15 7h-2v3l4-4 1.4 1.4-4 4H20v2h-5.6l4 4L17 19l-4-4v6h-2v-6l-4 4-1.4-1.6 4-4H4v-2h5.6l-4-4L7 6l4 4V7H9z"/></svg></a></div>
+</nav>
+<section class="hero">
+  <h1>ELITE CUTZ STUDIO</h1>
+  <p class="sub">BRING YOUR HIGHLIGHTS TO A NEXT LEVEL</p>
+  <a class="btn" href="https://elitecutz-studio.netlify.app/order-video">Order Now</a>
+  <div class="pitchx-col"><p>We’ve teamed up with PitchX Football. Visit their shop for exclusive football gear.</p><a class="btn" href="https://pitchxfootball.com/" target="_blank">Visit PitchX Shop</a><button class="btn alt" onclick="openModal('pitchxModal')">About PitchX</button></div>
+  <svg class="waves" xmlns="http://www.w3.org/2000/svg" viewBox="0 24 150 28" preserveAspectRatio="none"><defs><path id="gentle-wave" d="M-160 44c30 0 58-18 88-18s58 18 88 18 58-18 88-18 58 18 88 18v44h-352z"/></defs><g class="wave-layer"><use href="#gentle-wave" x="48" y="0" fill="rgba(139,0,0,0.35)"/><use href="#gentle-wave" x="48" y="3" fill="rgba(110,0,0,0.5)"/><use href="#gentle-wave" x="48" y="5" fill="rgba(80,0,0,0.7)"/><use href="#gentle-wave" x="48" y="7" fill="#3a0000"/></g></svg>
+</section>
+<section class="aim"><h2>OUR AIM</h2><p>To help youth athletes reach another level</p></section>
+<section id="story"><h2>OUR STORY</h2><p>As a Hong Kong athlete, we know that Hong Kong is not a good place to chase for our dreams. Even submitting applications to oversea coaches, we often got ignored because they think that Hong Kong is not a 'Sports talent city'. But we believe in every Hong Kong based athlete.</p><br><p>After helping some of our clients, we figured out that no matter where are you based at, a good video highlight is the key to attract attention from professional coaches. Message us and start chasing your dreams. We believe in you :)</p><p style="color:#ff5a5a;margin-top:12px">Elliott - Founder, Business Director &amp; Editor</p></section>
+<section id="team"><h2>MEET THE TEAM</h2><div class="grid"><div class="card"><div class="role">Founder, Business Director &amp; Editor</div><h3>Elliott Wong</h3><p>Elliott spent nearly 13 years playing football in Hong Kong, from grassroots teams to professional academies. At 16, he realized how difficult it was to go pro in Hong Kong, so he began sending his CV and highlight videos to clubs around the world. That helped him make progress toward pursuing his football dream in the UK. Looking back, he saw how a good highlight reel can catch the attention of professional coaches, no matter where an athlete is based.</p><br><p>Now Elliott gives back to the community by offering affordable video editing for young athletes across all sports, not just football, to help them reach the next level.</p></div><div class="card"><div class="role">Marketing Manager</div><h3>Jérémy Mercier</h3><p>Jérémy played for local grassroots football teams through U16. At U17, after years of dedication, a professional team's youth academy coach scouted him, and he earned a spot in the training squad. As marketing manager, Jérémy draws on his connections with players at different levels to build the studio's client network.</p></div></div></section>
+<section id="results"><h2>WHAT OUR CLIENTS HAVE ACHIEVED</h2><div class="grid"><div class="card"><h3>NATIONAL TEAM SCOUTING</h3><p>Customers scouted by national team coaches after showcasing their best moments.</p></div><div class="card"><h3>BIG BRAND COLLABORATIONS</h3><p>Customers getting collaborations with big brands through stronger content and exposure.</p></div><div class="card"><h3>YOUTH ACADEMY SCOUTING</h3><p>Customers scouted by pro team youth academies and now being in their training squad.</p></div></div></section>
+<section id="pricing" class="pricing">
+  <h2>OUR PRICING</h2>
+  <div class="pricing-wrap">
+    <p class="pricing-intro">All prices are in HKD · Cash, AlipayHK and PayPal accepted</p>
+    <table class="price-table">
+      <thead><tr><th>HIGHLIGHT EDIT</th><th>PRICE</th></tr></thead>
+      <tbody>
+        <tr><td>30-second highlight edit</td><td>$35</td></tr>
+        <tr><td>1-minute highlight edit</td><td>$60</td></tr>
+        <tr><td>2-minute highlight edit</td><td>$120</td></tr>
+        <tr><td>3-minute highlight edit</td><td>$165</td></tr>
+        <tr><td>4-minute highlight edit <strong>(Recommended)</strong></td><td>$210</td></tr>
+        <tr><td>5-minute highlight edit <strong>(Recommended)</strong></td><td>$300</td></tr>
+        <tr><td>Highlights longer than 6 minutes</td><td>Negotiable</td></tr>
+      </tbody>
+    </table>
+    <table class="price-table" aria-label="Add-on pricing" style="margin-top:24px">
+      <thead><tr><th>ADD-ONS</th><th>PRICE</th></tr></thead>
+      <tbody>
+        <tr class="addon"><td>Player details at the start of the highlights</td><td>$15</td></tr>
+        <tr class="addon"><td>Custom player CV</td><td>$20</td></tr>
+      </tbody>
+    </table>
+    <p class="pricing-note">We welcome athletes from every sport and all locations.</p>
+  </div>
+</section>
+<section id="contact" class="contact"><h2>CONTACT US</h2><ul><li>For general enquiries, please email: <a href="mailto:elite.cutz.studio+enquiries@gmail.com">elite.cutz.studio+enquiries@gmail.com</a></li><li>For orders, please email: <a href="mailto:elite.cutz.studio+order@gmail.com">elite.cutz.studio+order@gmail.com</a></li><li>For donations, please email: <a href="mailto:elite.cutz.studio+donations@gmail.com">elite.cutz.studio+donations@gmail.com</a></li><li>For sponsorships, please email: <a href="mailto:elite.cutz.studio+sponsorships@gmail.com">elite.cutz.studio+sponsorships@gmail.com</a></li><li>For more information on purchasing PitchX football gear, please email: <a href="mailto:elite.cutz.studio+pitchx@gmail.com">elite.cutz.studio+pitchx@gmail.com</a></li><li>For others, please email: <a href="mailto:elite.cutz.studio@gmail.com">elite.cutz.studio@gmail.com</a></li></ul><p style="margin-top:16px;font-weight:700">DM US YOUR CLIPS — WE'LL DO THE WORK.</p></section>
+<section class="donation-wall" style="text-align:center;padding-top:40px">
+  <h2>DONATION WALL</h2>
+  <p style="color:var(--muted);font-size:13px">Coming soon...</p>
+</section>
+<footer>© Elite Cutz Studio</footer>
+<div class="modal" id="donateModal" onclick="if(event.target===this)closeModal('donateModal')"><div class="modal-box"><button class="close" onclick="closeModal('donateModal')">✕</button><div class="crumb">Elite Cutz Studio / Donations</div><h2>Support our work</h2><p>Your donation helps us keep highlight editing affordable for young athletes. Thank you for backing our work.</p><h3>Choose how to donate</h3><p>Scan the QR code for your preferred payment method.</p><div class="qrs"><figure><img src="ALIPAY-HK-1.png" alt="AlipayHK QR code"><figcaption>AlipayHK</figcaption></figure><figure><img src="PAYPAL-2.png" alt="PayPal QR code"><figcaption>PayPal</figcaption></figure></div></div></div>
+<div class="modal" id="pitchxModal" onclick="if(event.target===this)closeModal('pitchxModal')"><div class="modal-box"><button class="close" onclick="closeModal('pitchxModal')">✕</button><h2>About PitchX</h2><p>Elite Cutz Studio has teamed up with PitchX Football. Visit their shop for exclusive football gear.</p><h3>Our story</h3><p>We grew up playing football and dreaming of making something of ourselves in the game.</p><br><p>We never reached the professional level. But the love for football never left us — and neither did the desire to contribute something of our own.</p><h3>Why we started</h3><p>That is why we started PITCH X.</p><br><p><strong>Street Heart. Pro Soul.</strong></p><br><p>Because being an ordinary footballer does not mean having an ordinary relationship with the game.</p><p style="margin-top:8px">— The Founders of PITCH X</p><p style="margin-top:16px"><a class="btn" style="margin-top:0" href="https://pitchxfootball.com/" target="_blank">Shop PitchX Football →</a></p></div></div>
+<div class="modal" id="lightbox" onclick="closeModal('lightbox')"><img id="lbimg" alt=""></div>
+<script>
+  function openModal(id){ document.getElementById(id).classList.add('open'); }
+  function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+  function openBox(src){ document.getElementById('lbimg').src = src; openModal('lightbox'); }
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') document.querySelectorAll('.modal.open').forEach(m => m.classList.remove('open')); });
+</script>
+</body>
+</html>
